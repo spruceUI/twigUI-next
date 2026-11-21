@@ -3,7 +3,7 @@
 
 PKG_NAME="gametank-lr"
 PKG_LICENSE="MIT"
-PKG_VERSION="7f1afbdcec6529ad1fe0c3c2ca5a19ced05679f4"
+PKG_VERSION="a9fd02190ba7ae842f197248fb4998b079c18fa0"
 PKG_SITE="https://github.com/SundownerSport/gametank-libretro"
 PKG_URL="${PKG_SITE}.git"
 PKG_DEPENDS_TARGET="toolchain"
