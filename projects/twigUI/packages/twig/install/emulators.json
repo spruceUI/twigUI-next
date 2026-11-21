@@ -28,6 +28,15 @@
             ]
         },
         {
+            "package": "armnes-lr",
+            "files": [
+                {"src": "armnes_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "armnes_arcade_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "armnes_libretro.info", "dest": "/RetroArch/.retroarch/info/"},
+                {"src": "armnes_arcade_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "atari800-lr",
             "files": [
                 {"src": "atari800_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
