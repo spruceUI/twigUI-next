@@ -20,6 +20,7 @@ App/PixelReader/reader32
 App/PixelReader/reader.gptk
 App/PyUI/dll*/
 App/RetroArch32/
+Emu/3DS/
 Emu/A30PORTS/
 Emu/AMIGA/*.so*
 Emu/ARCADE/setalpha
@@ -42,11 +43,12 @@ Emu/N64/mupen64plus/xx-pad/
 Emu/NDS/drastic*
 Emu/NDS/dsperate.a30
 Emu/NDS/dsperate.dsperate-headless
+Emu/NDS/DSperate_flip_lib/
 Emu/NDS/cheats/
-Emu/NDS/lib32_Brick/
-Emu/NDS/lib32_Flip/
+Emu/NDS/lib32*/
 Emu/NDS/lib64_A133P_trngaje/
 Emu/NDS/lib64_Flip/
+Emu/NDS/lib64_oakMOSS_trngaje/
 Emu/NDS/lib64_SmartPro_original/
 Emu/NDS/lib64/
 Emu/NDS/libs/
@@ -100,6 +102,8 @@ RetroArch/platform/retroarch-[!Pi]*.cfg*
 RetroArch/ra32.*
 RetroArch/ra64.universal
 RetroArch/ra64.h700
+RetroArch/ra64.h700
+Roms/3DS/
 Roms/A30PORTS/
 Saves/flip/home/.[!.]*
 spruce/archives/staging/overlays_1024x768.7z

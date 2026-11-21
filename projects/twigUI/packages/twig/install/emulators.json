@@ -437,13 +437,6 @@
             ]
         },
         {
-            "package": "sameduck-lr",
-            "files": [
-                {"src": "sameduck_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
-                {"src": "sameduck_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
-            ]
-        },
-        {
             "package": "snes9x-lr",
             "files": [
                 {"src": "snes9x_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
