@@ -451,6 +451,13 @@
             ]
         },
         {
+            "package": "superwhizkid-lr",
+            "files": [
+                {"src": "superwhizkid_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "superwhizkid_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "swanstation-lr",
             "files": [
                 {"src": "swanstation_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
