@@ -361,7 +361,9 @@
         {
             "package": "pokedaisy-lr",
             "files": [
-                {"src": "pokedaisy_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"}
+                {"src": "pokedaisy_gbc_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "pokedaisy_gba_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "pokedaisy_ds_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"}
             ]
         },
         {
