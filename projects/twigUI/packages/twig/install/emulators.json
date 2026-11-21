@@ -44,6 +44,13 @@
             ]
         },
         {
+            "package": "armsnes-lr",
+            "files": [
+                {"src": "armsnes_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "armsnes_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "atari800-lr",
             "files": [
                 {"src": "atari800_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
