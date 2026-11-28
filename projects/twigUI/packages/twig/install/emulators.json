@@ -177,6 +177,12 @@
             ]
         },
         {
+            "package": "gamate-lr",
+            "files": [
+                {"src": "gamate_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"}
+            ]
+        },
+        {
             "package": "gambatte-lr",
             "files": [
                 {"src": "gambatte_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
