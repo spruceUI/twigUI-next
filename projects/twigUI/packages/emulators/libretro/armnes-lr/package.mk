@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="armnes-lr"
-PKG_VERSION="cb018f3e16f124b73bd874dc0d6f87e12363ecca"
+PKG_VERSION="12655bb17b115ec66fd08e10e02c6fbb53c85370"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/MagnominusGit/armNES"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
