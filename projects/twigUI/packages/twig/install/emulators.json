@@ -288,6 +288,12 @@
             ]
         },
         {
+            "package": "beetle-pcfx-lr",
+            "files": [
+                {"src": "mednafen_pcfx_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"}
+            ]
+        },
+        {
             "package": "beetle-supafaust-lr",
             "files": [
                 {"src": "mednafen_supafaust_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},

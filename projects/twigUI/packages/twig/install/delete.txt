@@ -90,7 +90,7 @@ Emu/SCUMMVM/scummvm_mini_plugins.7z
 miyoo*/
 RetroArch/.retroarch/cores/
 RetroArch/.retroarch/cores64/!(mkxp-z*|gloopy*)
-RetroArch/.retroarch/info/!(pokedaisy*|mkxp-z*|gloopy*)
+RetroArch/.retroarch/info/!(pokedaisy*|mkxp-z*|gloopy*|gamate*|mednafen_pcfx_*)
 RetroArch/.retroarch/autoconfig/linuxraw/
 RetroArch/.retroarch/autoconfig/sdl2/
 RetroArch/.retroarch/autoconfig/udev/
