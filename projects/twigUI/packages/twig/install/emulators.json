@@ -463,6 +463,12 @@
             ]
         },
         {
+            "package": "stella2023-lr",
+            "files": [
+                {"src": "stella2023_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"}
+            ]
+        },
+        {
             "package": "superwhizkid-lr",
             "files": [
                 {"src": "superwhizkid_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},

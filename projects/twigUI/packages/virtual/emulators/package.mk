@@ -18,7 +18,7 @@ LIBRETRO_CORES="a5200-lr ardens-lr armgba-lr armn64-lr armnes-lr armsnes-lr atar
                 mame2003-plus-lr beetle-lynx-lr beetle-ngp-lr beetle-pce-fast-lr beetle-pcfx-lr beetle-supafaust-lr \
                 beetle-supergrafx-lr beetle-vb-lr beetle-wswan-lr mgba-lr mupen64plus-nx-lr neocd-lr nestopia-lr np2kai-lr o2em-lr \
                 parallel-n64-lr pcsx_rearmed-lr picodrive-lr pokedaisy-lr pokemini-lr potator-lr prboom-lr prosystem-lr puae2021-lr \
-                px68k-lr quicknes-lr race-lr snes9x-lr stella2014-lr superwhizkid-lr swanstation-lr tgbdual-lr tic80-lr tyrquake-lr \
-                uae4arm-lr vecx-lr vice-lr virtualjaguar-lr yabasanshiro-lr"
+                px68k-lr quicknes-lr race-lr snes9x-lr stella2014-lr stella2023-lr superwhizkid-lr swanstation-lr tgbdual-lr tic80-lr \
+                tyrquake-lr uae4arm-lr vecx-lr vice-lr virtualjaguar-lr yabasanshiro-lr"
 
 PKG_DEPENDS_TARGET="${PKG_EMUS} ${LIBRETRO_CORES}"
