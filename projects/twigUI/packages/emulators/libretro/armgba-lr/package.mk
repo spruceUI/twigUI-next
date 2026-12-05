@@ -2,9 +2,9 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="armgba-lr"
-PKG_VERSION="df6b2631291f249d54a00dd14f49bc893e438feb"
+PKG_VERSION="a70182ade0ff4e8eef3f0c987627739e0aa12401"
 PKG_LICENSE="GPLv2"
-PKG_SITE="https://github.com/MagnominusGit/armGBA"
+PKG_SITE="https://github.com/Arqulation/arqGBA"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain"
 PKG_LONGDESC="armGBA is a Game Boy Advance, Game Boy and Game Boy Color emulator built around a recompiler for ARM and x86 handhelds."

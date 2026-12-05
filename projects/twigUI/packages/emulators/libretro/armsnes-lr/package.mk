@@ -2,9 +2,9 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="armsnes-lr"
-PKG_VERSION="b762e6ec364a11f6e37e9e50d062e754ef950aaf"
+PKG_VERSION="eae880edb6652e400893673b879c147c6e79f262"
 PKG_LICENSE="GPLv2"
-PKG_SITE="https://github.com/MagnominusGit/armSNES"
+PKG_SITE="https://github.com/Arqulation/arqSNES"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain"
 PKG_LONGDESC="SNES emulator for ARM and x86 handhelds"

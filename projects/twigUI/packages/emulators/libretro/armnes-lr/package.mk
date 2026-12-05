@@ -4,7 +4,7 @@
 PKG_NAME="armnes-lr"
 PKG_VERSION="12655bb17b115ec66fd08e10e02c6fbb53c85370"
 PKG_LICENSE="GPLv2"
-PKG_SITE="https://github.com/MagnominusGit/armNES"
+PKG_SITE="https://github.com/Arqulation/arqNES"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain"
 PKG_LONGDESC="NES emulator for ARM and x86 handhelds"
