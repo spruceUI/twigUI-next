@@ -435,6 +435,13 @@
             ]
         },
         {
+            "package": "quasi88-lr",
+            "files": [
+                {"src": "quasi88_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "quasi88_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "quicknes-lr",
             "files": [
                 {"src": "quicknes_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
