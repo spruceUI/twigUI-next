@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="gptokeyb2"
-PKG_VERSION="2026.02.28-2309"
+PKG_VERSION="2026.10.05-1355"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/PortsMaster/gptokeyb2"
 PKG_URL="${PKG_SITE}/releases/download/${PKG_VERSION}/gptokeyb2-all.zip"
