@@ -7,6 +7,9 @@ source /etc/profile
 
 set_kill set "bigpemu"
 
-sway_fullscreen "bigpemu" &
+# libmali GPU driver needs gl4es
+if [ -x "/usr/bin/gpudriver" ] && [ $(/usr/bin/gpudriver) = "libmali" ]; then
+  export LD_PRELOAD=/usr/lib/gl4es/libGL.so.1
+fi
 
 /usr/share/bigpemu/bigpemu >/dev/null 2>&1

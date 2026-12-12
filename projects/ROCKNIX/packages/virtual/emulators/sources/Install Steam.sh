@@ -119,10 +119,6 @@ ensure_steam_desktop_stub() {
 }
 
 install_steam_runtime_arm64() {
-  if [ -d "${RUNTIME_DIR}" ]; then
-    log_info "Steam runtime already exists. Skipping."
-    return 0
-  fi
   log_info "Downloading and installing Steam runtime (ARM64)..."
   local tar_path="${STEAM}/steam-runtime-steamrt-arm64.tar.xz"
 
@@ -132,12 +128,20 @@ install_steam_runtime_arm64() {
   local RUNTIME_TAR_URL="${RUNTIME_TAR_BASE}/${runtime_version}/steam-runtime-steamrt-arm64.tar.xz"
   log_info "Steam runtime URL: ${RUNTIME_TAR_URL}"
 
+  if [ -d "${RUNTIME_DIR}" ]; then
+    log_info "Removing previous Steam runtime at ${RUNTIME_DIR}..."
+    rm -rf "${RUNTIME_DIR}" || die "Failed to remove previous Steam runtime."
+  fi
+
   wget -c -t 5 -O "${tar_path}" "${RUNTIME_TAR_URL}" || die "Failed to download Steam runtime."
   tar xvf "${tar_path}" -C "${STEAM}" || die "Failed to extract Steam runtime."
   rm -f "${tar_path}"
 
-  local target
-  target=$(echo "${STEAM}"/steam-runtime-steamrt-arm64/steamrt3c_platform_*/files/lib/aarch64-linux-gnu/libibus-1.0.so.5.* | head -n 1)
+  local target="" f
+  for f in "${STEAM}"/steam-runtime-steamrt-arm64/steamrt3c_platform_*/files/lib/aarch64-linux-gnu/libibus-1.0.so.5.*; do
+    [ -f "$f" ] || continue
+    target="$f"
+  done
   if [ ! -f "$target" ]; then
       die "Could not locate libibus target inside runtime."
   fi
@@ -145,10 +149,14 @@ install_steam_runtime_arm64() {
   mkdir -p "${STEAM}/lib/aarch64-linux-gnu"
   ln -sf "${target}" "${STEAM}/lib/aarch64-linux-gnu/libibus-1.0.so.5" || die "Failed to symlink libibus."
 
-  target=$(echo "${STEAM}"/steam-runtime-steamrt-arm64/steamrt3c_platform_*/files/lib/aarch64-linux-gnu/libva.so.2.* | head -n 1)
+  target=""
+  for f in "${STEAM}"/steam-runtime-steamrt-arm64/steamrt3c_platform_*/files/lib/aarch64-linux-gnu/libva.so.2.*; do
+    [ -f "$f" ] || continue
+    target="$f"
+  done
   if [ ! -f "$target" ]; then
       die "Could not locate libva target inside runtime."
-    fi
+  fi
   ln -sf "${target}" "${STEAM}/lib/aarch64-linux-gnu/libva.so.2" || die "Failed to symlink libva."
 }
 
@@ -241,16 +249,8 @@ run_steam_first_launch() {
   echo 0 > /proc/sys/fs/binfmt_misc/box32 || true
   echo 0 > /proc/sys/fs/binfmt_misc/box64 || true
 
-  if [ "${DEVICE_HAS_DUAL_SCREEN}" = "true" ]; then
-    swaymsg 'seat seat1 fallback true' || log_info "Swaymsg dual screen setup failed, ignoring."
-  fi
-
   # Allow Steam launch commands to fail cleanly if needed, though they shouldn't
   LD_LIBRARY_PATH="${STEAM}/lib/aarch64-linux-gnu/" "${CLIENT_DIR}/steam" -deckard -exitsteam || log_info "Native Steam execution exited with an error."
-
-  if [ "${DEVICE_HAS_DUAL_SCREEN}" = "true" ]; then
-    swaymsg 'seat seat1 fallback false' || log_info "Swaymsg dual screen teardown failed, ignoring."
-  fi
 
   systemctl restart systemd-binfmt || die "Failed to restart systemd-binfmt."
 }

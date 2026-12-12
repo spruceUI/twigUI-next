@@ -12,6 +12,7 @@ PKG_LONGDESC="Das U-Boot is a cross-platform bootloader for embedded systems."
 PKG_TOOLCHAIN="manual"
 
 PKG_NEED_UNPACK="${PROJECT_DIR}/${PROJECT}/bootloader ${PROJECT_DIR}/${PROJECT}/devices/${DEVICE}/bootloader"
+PKG_NEED_UNPACK+=" ${SYSROOT_PREFIX}/usr/share/atf/bl31.bin"
 
 if [ -n "${UBOOT_FIRMWARE}" ]; then
   PKG_DEPENDS_TARGET+=" ${UBOOT_FIRMWARE}"
@@ -20,7 +21,7 @@ fi
 
 pre_make_target() {
   PKG_UBOOT_CONFIG="anbernic_rg35xx_h700_lpddr4_defconfig"
-  PKG_BL31="$(get_build_dir atf)/build/sun50i_h616/release/bl31.bin"
+  PKG_BL31="${SYSROOT_PREFIX}/usr/share/atf/bl31.bin"
 }
 
 make_target() {
@@ -33,5 +34,6 @@ make_target() {
 }
 
 makeinstall_target() {
-  : # nothing
+  mkdir -p ${SYSROOT_PREFIX}/usr/share/${PKG_NAME}
+  cp -a u-boot-sunxi-with-spl.bin ${SYSROOT_PREFIX}/usr/share/${PKG_NAME}
 }

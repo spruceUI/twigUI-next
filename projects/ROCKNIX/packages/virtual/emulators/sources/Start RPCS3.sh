@@ -24,6 +24,5 @@ for FOLDER_LINK in "${FOLDER_LINKS[@]}"; do
 done
 
 export QT_QPA_PLATFORM=xcb
-set_kill set "-9 rpcs3"
-sway_fullscreen "RPCS3" "class" &
+set_kill set "-9 rpcs3-sa"
 /usr/bin/rpcs3-sa

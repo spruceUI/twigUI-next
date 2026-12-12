@@ -12,7 +12,10 @@ PKG_DEPENDS_TARGET="toolchain ncurses SDL2 cabextract libxss libXdmcp libXft gtk
 PKG_LONGDESC="Box64 lets you run x86_64 Linux programs (such as games) on non-x86_64 Linux systems, like ARM."
 PKG_TOOLCHAIN="cmake"
 
+# Dynarce is only enabled with OPT target is set,
+# enable here so its enabled on all platforms
 PKG_CMAKE_OPTS_TARGET="-DCMAKE_BUILD_TYPE=Release \
+                       -DARM_DYNAREC=On \
                        -DBOX32=On \
                        -DBOX32_BINFMT=On"
 
@@ -20,8 +23,14 @@ case ${DEVICE} in
   RK3588)
     PKG_CMAKE_OPTS_TARGET+=" -DRK3588=On"
     ;;
+  SM4450|SM6450)
+    PKG_CMAKE_OPTS_TARGET+=" -DSD888=On"
+    ;;
   SM8250)
     PKG_CMAKE_OPTS_TARGET+=" -DSD865=On"
+    ;;
+  SDM845)
+    PKG_CMAKE_OPTS_TARGET+=" -DSD845=On"
     ;;
   SM8550)
     PKG_CMAKE_OPTS_TARGET+=" -DSD8G2=On"

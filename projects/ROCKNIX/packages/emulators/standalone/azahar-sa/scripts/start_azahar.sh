@@ -17,7 +17,6 @@ CONF_DIR="/storage/.config/azahar"
 CONF_FILE="${CONF_DIR}/qt-config.ini"
 ROMS_DIR="/storage/roms/3ds"
 SAVESTATES_DIR="/storage/roms/savestates/3ds"
-SWAY_CONFIG="/storage/.config/sway/config"
 
 # Make sure azahar config directory exists
 [ ! -d ${CONF_DIR} ] && cp -r ${IMMUTABLE_CONF_DIR} /storage/.config
@@ -57,6 +56,7 @@ fi
 GAME=$(echo "${1}"| sed "s#^/.*/##")
 PLATFORM=$(echo "${2}"| sed "s#^/.*/##")
 CPU=$(get_setting cpu_speed "${PLATFORM}" "${GAME}")
+CPU_BACKEND=$(get_setting cpu_backend "${PLATFORM}" "${GAME}")
 EMOUSE=$(get_setting emulate_mouse "${PLATFORM}" "${GAME}")
 RENDERER=$(get_setting graphics_backend "${PLATFORM}" "${GAME}")
 RES=$(get_setting resolution_scale "${PLATFORM}" "${GAME}")
@@ -64,11 +64,14 @@ INTEGER_SCALING=$(get_setting integer_scaling "${PLATFORM}" "${GAME}")
 ROTATE=$(get_setting rotate_screen "${PLATFORM}" "${GAME}")
 SLAYOUT=$(get_setting screen_layout "${PLATFORM}" "${GAME}")
 CSHADERS=$(get_setting cache_shaders "${PLATFORM}" "${GAME}")
-HSHADERS=$(get_setting hardware_shaders "${PLATFORM}" "${GAME}")
-ACCURATE_HW_SHADERS=$(get_setting accurate_hardware_shaders "${PLATFORM}" "${GAME}")
+HSHADERS=$(get_setting hardware_shader "${PLATFORM}" "${GAME}")
+ASYNC_SHADER_COMPILATION=$(get_setting async_shader_compilation "${PLATFORM}" "${GAME}")
+ANTIALIASING=$(get_setting antialiasing "${PLATFORM}" "${GAME}")
+VSYNC=$(get_setting vsync "${PLATFORM}" "${GAME}")
 DISABLE_RIGHT_EYE_RENDER=$(get_setting disable_right_eye_render "${PLATFORM}" "${GAME}")
 SIMULATE_3DS_GPU_TIMINGS=$(get_setting simulate_3ds_gpu_timings "${PLATFORM}" "${GAME}")
 SIMULATE_HEADPHONES_PLUGGED=$(get_setting simulate_headphones_plugged "${PLATFORM}" "${GAME}")
+AUDIO_STRETCHING=$(get_setting audio_stretching "${PLATFORM}" "${GAME}")
 
 #Set the cores to use
 CORES=$(get_setting "cores" "${PLATFORM}" "${GAME}")
@@ -86,6 +89,22 @@ case "${CPU}" in
   4) sed -i '/^cpu_clock_percentage=/c\cpu_clock_percentage=60' ${CONF_FILE};;
   5) sed -i '/^cpu_clock_percentage=/c\cpu_clock_percentage=50' ${CONF_FILE};;
   *) sed -i '/^cpu_clock_percentage=/c\cpu_clock_percentage=100' ${CONF_FILE};;
+esac
+
+# CPU Backend - default to use_cpu_jit=true which takes precedence over use_fastinterp
+sed -i '/^use_cpu_jit\\default=/c\use_cpu_jit\\default=false' ${CONF_FILE}
+sed -i '/^use_fastinterp\\default=/c\use_fastinterp\\default=false' ${CONF_FILE}
+
+case "${CPU_BACKEND}" in
+  1)
+    sed -i '/^use_cpu_jit=/c\use_cpu_jit=false' ${CONF_FILE}
+    sed -i '/^use_fastinterp=/c\use_fastinterp=true' ${CONF_FILE}
+    ;;
+  2)
+    sed -i '/^use_cpu_jit=/c\use_cpu_jit=false' ${CONF_FILE}
+    sed -i '/^use_fastinterp=/c\use_fastinterp=false' ${CONF_FILE}
+    ;;
+  *) sed -i '/^use_cpu_jit=/c\use_cpu_jit=true' ${CONF_FILE};;
 esac
 
 # Resolution Scale - default to Native 3DS
@@ -122,20 +141,31 @@ case "${CSHADERS}" in
   *) sed -i '/^use_disk_shader_cache=/c\use_disk_shader_cache=true' ${CONF_FILE};;
 esac
 
-# Hardware Shaders - default to true
+# Hardware Shader - default to on + accurate multiplication
 sed -i '/^use_hw_shader\\default=/c\use_hw_shader\\default=false' ${CONF_FILE}
-
-case "${HSHADERS}" in
-  0) sed -i '/^use_hw_shader=/c\use_hw_shader=false' ${CONF_FILE};;
-  *) sed -i '/^use_hw_shader=/c\use_hw_shader=true' ${CONF_FILE};;
-esac
-
-# Use accurate multiplication in hardware shaders - default to true
 sed -i '/^shaders_accurate_mul\\default=/c\shaders_accurate_mul\\default=false' ${CONF_FILE}
 
-case "${ACCURATE_HW_SHADERS}" in
-  0) sed -i '/^shaders_accurate_mul=/c\shaders_accurate_mul=false' ${CONF_FILE};;
-  *) sed -i '/^shaders_accurate_mul=/c\shaders_accurate_mul=true' ${CONF_FILE};;
+case "${HSHADERS}" in
+  0)
+    sed -i '/^use_hw_shader=/c\use_hw_shader=true' ${CONF_FILE}
+    sed -i '/^shaders_accurate_mul=/c\shaders_accurate_mul=false' ${CONF_FILE}
+    ;;
+  2)
+    sed -i '/^use_hw_shader=/c\use_hw_shader=false' ${CONF_FILE}
+    sed -i '/^shaders_accurate_mul=/c\shaders_accurate_mul=false' ${CONF_FILE}
+    ;;
+  *)
+    sed -i '/^use_hw_shader=/c\use_hw_shader=true' ${CONF_FILE}
+    sed -i '/^shaders_accurate_mul=/c\shaders_accurate_mul=true' ${CONF_FILE}
+    ;;
+esac
+
+# Async shader compilation - default to true
+sed -i '/^async_shader_compilation\\default=/c\async_shader_compilation\\default=false' ${CONF_FILE}
+
+case "${ASYNC_SHADER_COMPILATION}" in
+  0) sed -i '/^async_shader_compilation=/c\async_shader_compilation=false' ${CONF_FILE};;
+  *) sed -i '/^async_shader_compilation=/c\async_shader_compilation=true' ${CONF_FILE};;
 esac
 
 # Screen Layout - default to Top / Bottom, swap = false
@@ -180,6 +210,27 @@ case "${SLAYOUT}" in
     ;;
 esac
 
+# With separate windows the bottom screen goes on the second screen.
+SCANOUT_LAYOUT=$(awk -F= '/^layout_option=/ {print $2; exit}' ${CONF_FILE})
+case "${SCANOUT_LAYOUT}" in
+  0) SCANOUT_W=400; SCANOUT_H=480 ;;  # top / bottom
+  1) SCANOUT_W=400; SCANOUT_H=240; [ "${SLAYOUT}" = "1b" ] && SCANOUT_W=320 ;;
+  2) SCANOUT_W=480; SCANOUT_H=240 ;;  # large screen beside a quarter-size one
+  3) SCANOUT_W=720; SCANOUT_H=240 ;;  # side by side
+  *) SCANOUT_W=400; SCANOUT_H=240 ;;  # separate windows: the top screen
+esac
+SCANOUT_W2=320; SCANOUT_H2=240
+if [ "${ROTATE}" = "1" ]; then
+  SCANOUT_T=${SCANOUT_W}; SCANOUT_W=${SCANOUT_H}; SCANOUT_H=${SCANOUT_T}
+  SCANOUT_W2=240; SCANOUT_H2=320
+fi
+SCANOUT_SCALE=$(scanout_internal_scale "$(awk -F= '/^resolution_factor=/ {print $2; exit}' ${CONF_FILE})" "${SCANOUT_H}" 1 10)
+sed -i "/^resolution_factor=/c\resolution_factor=${SCANOUT_SCALE}" ${CONF_FILE}
+scanout_render_size "${SCANOUT_H}" "${SCANOUT_SCALE}" "${SCANOUT_W}:${SCANOUT_H}"
+if [ "${SCANOUT_LAYOUT}" = "4" ] && [ "${DEVICE_HAS_DUAL_SCREEN}" = "true" ]; then
+  scanout_render_size "${SCANOUT_H2}" "${SCANOUT_SCALE}" "${SCANOUT_W2}:${SCANOUT_H2}" second
+fi
+
 # Force Disable Shader JIT
 sed -i '/^use_shader_jit=/c\use_shader_jit=false' ${CONF_FILE}
 sed -i '/^use_shader_jit\\default=/c\use_shader_jit\\default=false' ${CONF_FILE}
@@ -208,12 +259,36 @@ case "${SIMULATE_3DS_GPU_TIMINGS}" in
   *) sed -i '/^simulate_3ds_gpu_timings=/c\simulate_3ds_gpu_timings=false' ${CONF_FILE};;
 esac
 
+# Anti-aliasing - default to none
+sed -i '/^antialiasing\\default=/c\antialiasing\\default=false' ${CONF_FILE}
+
+case "${ANTIALIASING}" in
+  1|2|3|4) sed -i "/^antialiasing=/c\antialiasing=${ANTIALIASING}" ${CONF_FILE};;
+  *) sed -i '/^antialiasing=/c\antialiasing=0' ${CONF_FILE};;
+esac
+
+# V-Sync - default to on
+sed -i '/^use_vsync\\default=/c\use_vsync\\default=false' ${CONF_FILE}
+
+case "${VSYNC}" in
+  0) sed -i '/^use_vsync=/c\use_vsync=false' ${CONF_FILE};;
+  *) sed -i '/^use_vsync=/c\use_vsync=true' ${CONF_FILE};;
+esac
+
 # Simulate Headphones Plugged - default to false
 sed -i '/^simulate_headphones_plugged\\default=/c\simulate_headphones_plugged\\default=false' ${CONF_FILE}
 
 case "${SIMULATE_HEADPHONES_PLUGGED}" in
   1) sed -i '/^simulate_headphones_plugged=/c\simulate_headphones_plugged=true' ${CONF_FILE};;
   *) sed -i '/^simulate_headphones_plugged=/c\simulate_headphones_plugged=false' ${CONF_FILE};;
+esac
+
+# Audio Stretching - default to false
+sed -i '/^enable_audio_stretching\\default=/c\enable_audio_stretching\\default=false' ${CONF_FILE}
+
+case "${AUDIO_STRETCHING}" in
+  1) sed -i '/^enable_audio_stretching=/c\enable_audio_stretching=true' ${CONF_FILE};;
+  *) sed -i '/^enable_audio_stretching=/c\enable_audio_stretching=false' ${CONF_FILE};;
 esac
 
 # QT platform - some device / screen combinations need xcb

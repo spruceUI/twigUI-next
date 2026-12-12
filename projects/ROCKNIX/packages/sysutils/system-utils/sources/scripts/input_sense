@@ -175,13 +175,55 @@ stop_volume_repeat() {
     VOLUME_REPEAT_PID=""
 }
 
+### Skip shells and terminals so start scripts still clean up after their emulator.
+game_pids() {
+  local CHILD
+  for CHILD in $(pgrep -P ${1}); do
+    case "$(readlink /proc/${CHILD}/exe)" in
+      */bash|*/sh|*/busybox|*/foot) ;;
+      *) echo ${CHILD} ;;
+    esac
+    game_pids ${CHILD}
+  done
+}
+
 ### Simple functions to execute button actions, including global kill.
+### The quit hotkey sends the signal registered with set_kill. If no process
+### has that name, the processes started by runemu.sh or foot get SIGTERM
+### instead. Whatever is still running 5 seconds later gets SIGKILL.
 execute_kill() {
-  if [ -e "/tmp/.process-kill-data" ]; then
-    TO_KILL="$(cat /tmp/.process-kill-data)"
+  local TO_KILL="" NAME ROOT NAMED="" GAME=""
+  [ -e "/tmp/.process-kill-data" ] && TO_KILL="$(cat /tmp/.process-kill-data)"
+  for NAME in ${TO_KILL}; do
+    [[ "${NAME}" == -* ]] || NAMED+=" $(pidof ${NAME})"
+  done
+  for ROOT in $(pidof runemu.sh foot); do
+    GAME+=" $(game_pids ${ROOT})"
+  done
+  NAMED=$(echo ${NAMED})
+  GAME=$(echo $(printf '%s\n' ${GAME} | sort -u))
+
+  ### Signal only one set, a second SIGTERM makes RetroArch exit without saving.
+  if [ -n "${NAMED}" ]; then
     ${DEBUG} && log $0 "Execute: killall ${TO_KILL}"
     killall ${TO_KILL} 2>/dev/null
+  elif [ -n "${GAME}" ]; then
+    ${DEBUG} && log $0 "Execute: kill ${GAME}"
+    kill ${GAME} 2>/dev/null
   fi
+
+  ### Never force ES, it saves its gamelists on SIGTERM.
+  if [ -z "${NAMED}${GAME}" ] || [ "${TO_KILL}" = "emulationstation" ]; then
+    return
+  fi
+
+  ### An app that handles SIGTERM saves and exits well within 5 seconds.
+  ### One that is hung never does, so this is what still lets the user out.
+  (
+    sleep 5
+    ${DEBUG} && log $0 "Execute: kill -9 ${NAMED} ${GAME}"
+    kill -9 ${NAMED} ${GAME} 2>/dev/null
+  ) &
 }
 
 execute_action() {
@@ -238,13 +280,18 @@ execute_action() {
 
 ### Search the system for useful devices to monitor for inputs.
 INPUT_DEVICES=()
+TOUCH_DEVICES=()
 
 get_devices() {
   local KJDEVS=false
   local FOUNDKEYS=false
   local FOUNDJOY=false
   local FOUNDTOUCH=false
-  local RETRY=5
+  local RETRY=0
+
+  ### Re-scan from an empty list, otherwise every retry and hotplug reload appends duplicates.
+  INPUT_DEVICES=()
+  TOUCH_DEVICES=()
 
   while [ ${KJDEVS} = false ]; do
     for DEV in /dev/input/ev*
@@ -254,6 +301,7 @@ get_devices() {
       if [ -n "${SUPPORTS}" ]; then
         DEVICE=$(udevadm info ${DEV} | awk 'BEGIN {FS="="} /DEVNAME=/ {print $2}')
         INPUT_DEVICES+=("${DEVICE}")
+        [[ "${SUPPORTS}" =~ ID_INPUT_TOUCHSCREEN ]] && TOUCH_DEVICES+=("${DEVICE}")
         if [[ "${SUPPORTS}" =~ ID_INPUT_KEY ]]; then
           ${DEBUG} && log $0 "Found Keyboard: ${DEVICE}"
           FOUNDKEYS=true
@@ -285,6 +333,26 @@ get_devices() {
   done
 }
 
+### Grab the touchscreens while the function key is held, so the tap that toggles the keyboard never reaches the app.
+touch_grab() {
+  local dev output
+  for dev in "${TOUCH_DEVICES[@]}"; do
+    output=$(udevadm info -q property -n "${dev}" | sed -n 's/^WL_OUTPUT=//p')
+    evtest --grab "${dev}" 2>/dev/null | while read -r line; do
+      case ${line} in
+        (${FUNCTION_HOTKEY_TOUCH_EVENT})
+          ${DEBUG} && log $0 "${FUNCTION_HOTKEY_TOUCH_EVENT}: Toggle Touchscreen Keyboard"
+          if systemctl is-active --quiet touchkeyboard; then
+            [ -n "${output}" ] && kwin_switch_output "${output}"
+            kwin_keyboard toggle
+          fi
+        ;;
+      esac
+    done &
+  done
+}
+
+pkill -f '^evtest --grab'
 get_devices
 
 # If the input devices change, it may be a new controller
@@ -328,9 +396,11 @@ set +e
         if [[ "${line}" =~ ${PRESS} ]]; then
           ${DEBUG} && log $0 "${FUNCTION_MODIFIER_A_EVENT}: Pressed"
           FN_A_PRESSED=true
+          [ "${TOUCHSCREEN_EVENTS}" = true ] && touch_grab
         elif [[ "${line}" =~ ${RELEASE} ]]; then
           ${DEBUG} && log $0 "${FUNCTION_MODIFIER_A_EVENT}: Released"
           FN_A_PRESSED=false
+          pkill -f '^evtest --grab'
         fi
       ;;
       (${FUNCTION_MODIFIER_B_EVENT})
@@ -404,6 +474,9 @@ set +e
         if [[ "${line}" =~ ${PRESS} ]]; then
           ${DEBUG} && log $0 "${FUNCTION_HOTKEY_A_EVENT}: Pressed"
           HOTKEY_A_PRESSED=true
+          if [ "${HOTKEY_B_PRESSED}" = true ] && [ "${HOTKEY_C_PRESSED}" = true ]; then
+            execute_kill
+          fi
         elif [[ "${line}" =~ ${RELEASE} ]]; then
           ${DEBUG} && log $0 "${FUNCTION_HOTKEY_A_EVENT}: Released"
           HOTKEY_A_PRESSED=false
@@ -463,12 +536,6 @@ set +e
           /usr/bin/mako-notify "Brightness: ${CUR_BRIGHTNESS}%" -no-es
         fi
       ;;
-      (${FUNCTION_HOTKEY_TOUCH_EVENT})
-        if [ "${FN_A_PRESSED}" = true ] && [ "${TOUCHSCREEN_EVENTS}" = true ]; then
-          ${DEBUG} && log $0 "${FUNCTION_HOTKEY_TOUCH_EVENT}: Toggle Touchscreen Keyboard"
-          kill -34 $(pidof wvkbd-mobintl)
-        fi
-      ;;
       (${FUNCTION_HOTKEY_BTN_EAST_EVENT})
         if [ "${HOTKEY_A_PRESSED}" = true ]; then
           ${DEBUG} && log $0 "${FUNCTION_HOTKEY_BTN_EAST_EVENT}: Screenshot"
@@ -488,6 +555,13 @@ set +e
        if [ "${HOTKEY_A_PRESSED}" = true ]; then
          ${DEBUG} && log $0 "${FUNCTION_HOTKEY_BTN_NORTH_EVENT}: Opening Game Guide"
          /usr/bin/game-guides-tool
+       fi
+     ;;
+     (${FUNCTION_HOTKEY_BTN_SOUTH_EVENT})
+       if [ "${DEVICE_HAS_TOUCHSCREEN}" = true ] && [ "${HOTKEY_A_PRESSED}" = true ] && [ "${HOTKEY_B_PRESSED}" = true ]; then
+         ${DEBUG} && log $0 "${FUNCTION_HOTKEY_BTN_SOUTH_EVENT}: Toggling touchscreen"
+         /usr/bin/mako-notify "Touchscreen toggled"
+         /usr/bin/rocknix-touchscreen toggle
        fi
      ;;
   esac

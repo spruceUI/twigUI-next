@@ -124,6 +124,7 @@ EFBACCESS=$(get_setting skip_efb_cpu_access "${PLATFORM}" "${GAME}")
 EFBTEXTURE=$(get_setting store_efb_to_texture_only "${PLATFORM}" "${GAME}")
 XFBTEXTURE=$(get_setting store_xfb_to_texture_only "${PLATFORM}" "${GAME}")
 TEXTURE_CACHE_ACCURACY=$(get_setting texture_cache_accuracy "${PLATFORM}" "${GAME}")
+SYNC_GPU_THREAD=$(get_setting sync_gpu_thread "${PLATFORM}" "${GAME}")
 RUMBLE=$(get_setting rumble "${PLATFORM}" "${GAME}")
 WHACK=$(get_setting widescreen_hack "${PLATFORM}" "${GAME}")
 WPC=$(get_setting write_protect_configs "${PLATFORM}" "${GAME}")
@@ -235,6 +236,13 @@ fi
     sed -i '/GFXBackend/c\GFXBackend = @GRENDERER@' ${CONF_DIR}/${DOLPHIN_INI}
   fi
 
+  # Sync GPU thread
+  if [ "$SYNC_GPU_THREAD" = "true" ]; then
+    sed -i '/SyncGPU =/c\SyncGPU = True' ${CONF_DIR}/${DOLPHIN_INI}
+  else
+    sed -i '/SyncGPU =/c\SyncGPU = False' ${CONF_DIR}/${DOLPHIN_INI}
+  fi
+
   # Internal Resolution
   if [ "$IRES" = "1" ]; then
     sed -i '/InternalResolution/c\InternalResolution = 1' ${CONF_DIR}/${GFX_INI}
@@ -247,6 +255,12 @@ fi
   else
     sed -i '/InternalResolution/c\InternalResolution = 2' ${CONF_DIR}/${GFX_INI}
   fi
+
+  # Scan out render size. With patch 004 InternalResolution is twice the multiplier (1 = 0.5x)
+  SCANOUT_SCALE=$(scanout_internal_scale "$(awk '/^InternalResolution = / {print $3 / 2; exit}' ${CONF_DIR}/${GFX_INI})" 480 0.5 6 0.5)
+  sed -i "/InternalResolution/c\InternalResolution = $(awk -v s="${SCANOUT_SCALE}" 'BEGIN { printf "%d", s * 2 }')" ${CONF_DIR}/${GFX_INI}
+  case "$ASPECT" in 1) SCANOUT_ASPECT=16:9 ;; 2) SCANOUT_ASPECT=4:3 ;; 3) SCANOUT_ASPECT=0 ;; *) SCANOUT_ASPECT=16:9 ;; esac
+  scanout_render_size 480 "${SCANOUT_SCALE}" "${SCANOUT_ASPECT}"
 
   # Shader Mode
   if [ "$SHADERM" = "0" ]; then
@@ -450,6 +464,7 @@ fi
   echo "EFBTEXTURE set to: ${EFBTEXTURE}"
   echo "XFBTEXTURE set to: ${XFBTEXTURE}"
   echo "TEXTURE_CACHE_ACCURACY set to: ${TEXTURE_CACHE_ACCURACY}"
+  echo "SYNC_GPU_THREAD set to: ${SYNC_GPU_THREAD}"
   echo "RUMBLE set to: ${RUMBLE}"
   echo "WHACK set to: ${WHACK}"
   echo "WPC set to: ${WPC}"

@@ -77,14 +77,9 @@ steam_debug_print() {
   echo "VSYNC set to: ${VSYNC}"
 }
 
-steam_read_sway_geometry() {
-  eval "$(swaymsg -t get_outputs | jq -r '
-    .[] | select(.focused == true) |
-    "W=\(.current_mode.width) H=\(.current_mode.height) TRANSFORM=\(.transform) REFRESH=\(.current_mode.refresh // 60000)"
-  ')"
-  # Round to nearest (119990 mHz -> 120) to match the mode's integer vrefresh,
-  # which gamescope's -r must hit exactly or it falls back to the preferred mode.
-  REFRESH_HZ=$(((REFRESH + 500) / 1000))
+steam_read_output_geometry() {
+  read -r _ W H TRANSFORM _ <<< "$(output_list | awk '$5 == "true" { print; exit }')"
+  REFRESH_HZ=$(output_refresh)
 }
 
 steam_setup_environment() {
@@ -140,11 +135,16 @@ steam_touch_calibration_end() {
 steam_scope_reexec_if_needed() {
   if [ -z "$_STEAM_SCOPE" ]; then
     systemctl stop steam-bigpicture.scope 2>/dev/null || true
+    echo 500 >/proc/self/oom_score_adj
     exec systemd-run \
       --scope \
-      --slice=system.slice \
+      --slice=games.slice \
       --unit=steam-bigpicture \
       --collect \
+      --expand-environment=no \
+      -p TasksMax=infinity \
+      -p OOMPolicy=continue \
+      -p Wants=rocknix-game-mode.service \
       -E _STEAM_SCOPE=1 \
       -E HOME="$HOME" \
       -E USER="$USER" \
@@ -155,14 +155,7 @@ steam_scope_reexec_if_needed() {
 
 steam_dual_screen_begin() {
   if [ "${DEVICE_HAS_DUAL_SCREEN}" = "true" ]; then
-    swaymsg 'seat seat1 fallback true'
     PREFER_OUTPUT="--prefer-output $SDL_VIDEO_DISPLAY_PRIORITY"
-  fi
-}
-
-steam_dual_screen_end() {
-  if [ "${DEVICE_HAS_DUAL_SCREEN}" = "true" ]; then
-    swaymsg 'seat seat1 fallback false'
   fi
 }
 
@@ -188,6 +181,22 @@ steam_launch_bigpicture() {
     force_orientation="left"
   fi
 
+  # The DPU inline rotator caps the pre-rotation source at DEVICE_PLANE_ROTATION lines,
+  # but the plane advertises ROTATE_90 as a static capability it cannot qualify per mode. On a
+  # rotated panel wider than that, gamescope keeps scanout rotation, every atomic commit is rejected
+  # and the panel stays black.
+  local rotate_flags=""
+  local rotate_max=$(plane_rotation_max_height)
+  if ! plane_rotation; then
+    rotate_flags="--force-composition-rotation"
+  elif ! plane_rotates "${TRANSFORM}" "${W}"; then
+    [ "${rotate_max}" -gt 1080 ] && rotate_max=1080
+    rotate_flags="--rotated-output-max-height ${rotate_max}"
+  fi
+
+  # A blit rotates what the plane can't, and everything without plane rotation.
+  [ "${DEVICE_PRE_ROTATION}" = "true" ] && export GAMESCOPE_COMPOSITE_BLIT=1
+
   if [[ "$1" == *.desktop && -f "$1" && "$(basename "$1")" != "Steam.desktop" ]]; then
     local exec_line
     exec_line=$(grep -m1 '^Exec=' "$1" | cut -d'=' -f2-)
@@ -197,17 +206,21 @@ steam_launch_bigpicture() {
   mkdir -p "$(dirname "$gamescope_mode_file")"
   touch "$gamescope_mode_file"
   unset MESA_LOADER_DRIVER_OVERRIDE
+
+  # drm gamescope backend needs wayland socket unset and compositor stopped
+  unset WAYLAND_DISPLAY
+  systemctl stop "$(compositor_service)"
+
   if [ "${STEAM_FLAVOR}" = "arm64" ]; then
-    export STEAM_COMPAT_GRAPHICS_PROVIDER=//storage/.local/share/fex-emu/RootFS/ArchLinux/graphics_provider.json
+    export STEAM_COMPAT_GRAPHICS_PROVIDER=/storage/.local/share/fex-emu/RootFS/ArchLinux/graphics_provider.json
     steam_exit_code_file=$(mktemp /tmp/steam-exit-code.XXXXXX)
-    systemctl stop sway
     steam_touch_calibration_begin "${force_orientation}"
     trap steam_touch_calibration_end EXIT
     while true; do
       rm -f "${steam_exit_code_file}"
       GAMESCOPE_MODE_SAVE_FILE="${gamescope_mode_file}" GAMESCOPE_FAKE_OUTPUT_MM=508x286 \
-      env -u WAYLAND_DISPLAY LD_LIBRARY_PATH=/storage/.local/share/Steam/lib/aarch64-linux-gnu/ ${EMUPERF} \
-      gamescope $PREFER_OUTPUT -W "$W" -H "$H" -r "$REFRESH_HZ" --xwayland-count 2 --mangoapp --backend drm --force-orientation "${force_orientation}" -e -- \
+      LD_LIBRARY_PATH=/storage/.local/share/Steam/lib/aarch64-linux-gnu/ ${EMUPERF} \
+      gamescope $PREFER_OUTPUT -W "$W" -H "$H" -r "$REFRESH_HZ" --xwayland-count 2 --mangoapp --backend drm --force-orientation "${force_orientation}" ${rotate_flags} -e -- \
       /bin/bash -c '
         exit_file="$1"
         shift
@@ -230,11 +243,10 @@ steam_launch_bigpicture() {
     exit 0
   else
     FEX /usr/bin/steam -exitsteam
-    systemctl stop sway
     steam_touch_calibration_begin "${force_orientation}"
     trap steam_touch_calibration_end EXIT
-    GAMESCOPE_MODE_SAVE_FILE="${gamescope_mode_file}" GAMESCOPE_FAKE_OUTPUT_MM=508x286 env -u WAYLAND_DISPLAY ${EMUPERF} \
-      gamescope $PREFER_OUTPUT -W "$W" -H "$H" -r "$REFRESH_HZ" --xwayland-count 2 --backend drm --force-orientation "${force_orientation}" -- \
+    GAMESCOPE_MODE_SAVE_FILE="${gamescope_mode_file}" GAMESCOPE_FAKE_OUTPUT_MM=508x286 ${EMUPERF} \
+      gamescope $PREFER_OUTPUT -W "$W" -H "$H" -r "$REFRESH_HZ" --xwayland-count 2 --backend drm --force-orientation "${force_orientation}" ${rotate_flags} -- \
       FEX /usr/bin/steam -nobigpicture -noverifyfiles -nobootstrapupdate -skipinitialbootstrap -norepairfiles -noshaders ${game_uri:+"$game_uri"}
     steam_touch_calibration_end
     trap - EXIT

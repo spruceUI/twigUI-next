@@ -40,8 +40,14 @@ modules() {
   log $0 "Modules: ${1}"
   case ${1} in
     stop)
+      KEEP=""
+      for LIST in /usr/lib/autostart/quirks/platforms/"${HW_DEVICE}"/modules.keep \
+                  /usr/lib/autostart/quirks/devices/"${QUIRK_DEVICE}"/modules.keep; do
+        [ -e "${LIST}" ] && KEEP="${KEEP} $(cat "${LIST}")"
+      done
       if [ -e "/usr/config/modules.bad" ]; then
         for module in $(cat /usr/config/modules.bad); do
+          case " ${KEEP} " in *" ${module} "*) continue ;; esac
           EXISTS=$(lsmod | grep ${module})
           if [ $? = 0 ]; then
             echo ${module} >>/tmp/modules.load
@@ -77,12 +83,15 @@ modules() {
 quirks() {
   for QUIRK in /usr/lib/autostart/quirks/platforms/"${HW_DEVICE}"/sleep.d/${1}/* \
                /usr/lib/autostart/quirks/devices/"${QUIRK_DEVICE}"/sleep.d/${1}/*; do
+    [ -x "${QUIRK}" ] || continue
     "${QUIRK}" >${EVENTLOG} 2>&1
   done
 }
 
 case $1 in
   pre)
+    rocknix-games-freeze freeze >${EVENTLOG} 2>&1
+
     if [ "$(get_setting wifi.enabled)" == "1" ]; then
       # while still associated, so resume rejoins this network and not
       # whichever saved profile NM happens to pick first
@@ -98,10 +107,12 @@ case $1 in
     bluetooth stop
     powerstate stop
     modules stop
+    second_screen_hold
     quirks pre
     touch /run/.last_sleep_time
     ;;
   post)
+    second_screen_release
     ledcontrol
     modules start
     powerstate start
@@ -129,5 +140,6 @@ case $1 in
     fi
 
     quirks post
+    rocknix-games-freeze thaw >${EVENTLOG} 2>&1
     ;;
 esac
