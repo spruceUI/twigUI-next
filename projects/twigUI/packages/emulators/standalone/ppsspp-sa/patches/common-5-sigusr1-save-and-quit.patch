@@ -1,6 +1,10 @@
-diff -rupN ppsspp.orig/SDL/SDLMain.cpp ppsspp/SDL/SDLMain.cpp
---- ppsspp.orig/SDL/SDLMain.cpp	2026-05-16 08:32:13.000000000 -0400
-+++ ppsspp/SDL/SDLMain.cpp	2026-09-10 00:39:59.085560133 -0400
+Generated from spruceUI/PPSSPP-spruce@c1c560e:patches/common/sigusr1-save-and-quit.py against hrydgard/ppsspp
+d357e6a32934 (v1.20.3) with common patches 1-4 applied (2026-10-12). Apply in order.
+
+diff --git a/SDL/SDLMain.cpp b/SDL/SDLMain.cpp
+index 946b692..752cbb9 100644
+--- a/SDL/SDLMain.cpp
++++ b/SDL/SDLMain.cpp
 @@ -62,6 +62,12 @@ SDLJoystick *joystick = NULL;
  #include "Common/Data/Encoding/Utf8.h"
  #include "Common/Thread/ThreadUtil.h"
@@ -14,7 +18,7 @@ diff -rupN ppsspp.orig/SDL/SDLMain.cpp ppsspp/SDL/SDLMain.cpp
  #include "Core/System.h"
  #include "Core/Core.h"
  #include "Core/Config.h"
-@@ -94,6 +100,18 @@ GlobalUIState GetUIState();
+@@ -94,6 +100,12 @@ GlobalUIState GetUIState();
  static bool g_QuitRequested = false;
  static bool g_RestartRequested = false;
  
@@ -24,16 +28,10 @@ diff -rupN ppsspp.orig/SDL/SDLMain.cpp ppsspp/SDL/SDLMain.cpp
 +	g_saveAndQuit = 1;
 +}
 +
-+static volatile sig_atomic_t g_togglePauseMenu = 0;
-+
-+static void togglePauseMenuHandler(int) {
-+	g_togglePauseMenu = 1;
-+}
-+
  static int g_DesktopWidth = 0;
  static int g_DesktopHeight = 0;
  static float g_DesktopDPI = 1.0f;
-@@ -1438,6 +1456,17 @@ int main(int argc, char *argv[]) {
+@@ -1414,6 +1426,13 @@ int main(int argc, char *argv[]) {
  	if (signal(SIGPIPE, SIG_IGN) == SIG_ERR) {
  		perror("Unable to ignore SIGPIPE");
  	}
@@ -44,14 +42,10 @@ diff -rupN ppsspp.orig/SDL/SDLMain.cpp ppsspp/SDL/SDLMain.cpp
 +	sa.sa_flags = SA_RESTART;
 +	sigemptyset(&sa.sa_mask);
 +	sigaction(SIGUSR1, &sa, NULL);
-+
-+	// Register SIGUSR2 handler for external pause menu toggle (spruceOS home button)
-+	sa.sa_handler = togglePauseMenuHandler;
-+	sigaction(SIGUSR2, &sa, NULL);
  #endif // HAVE_LIBNX
  
  	PROFILE_INIT();
-@@ -1824,6 +1853,21 @@ int main(int argc, char *argv[]) {
+@@ -1798,6 +1817,16 @@ SDL_ShowCursor(SDL_DISABLE);
  			if (g_QuitRequested || g_RestartRequested)
  				break;
  
@@ -65,15 +59,10 @@ diff -rupN ppsspp.orig/SDL/SDLMain.cpp ppsspp/SDL/SDLMain.cpp
 +				}
 +			}
 +
-+			if (g_togglePauseMenu) {
-+				g_togglePauseMenu = 0;
-+				System_PostUIMessage(UIMessage::REQUEST_GAME_PAUSE);
-+			}
-+
  			UpdateTextFocus();
  			UpdateSDLCursor();
  
-@@ -1843,6 +1887,19 @@ int main(int argc, char *argv[]) {
+@@ -1817,6 +1846,15 @@ SDL_ShowCursor(SDL_DISABLE);
  				ProcessSDLEvent(window, event, &inputTracker);
  			}
  		}
@@ -85,10 +74,6 @@ diff -rupN ppsspp.orig/SDL/SDLMain.cpp ppsspp/SDL/SDLMain.cpp
 +			} else {
 +				g_QuitRequested = true;
 +			}
-+		}
-+		if (g_togglePauseMenu) {
-+			g_togglePauseMenu = 0;
-+			System_PostUIMessage(UIMessage::REQUEST_GAME_PAUSE);
 +		}
  		if (g_QuitRequested || g_RestartRequested)
  			break;

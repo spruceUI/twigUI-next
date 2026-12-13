@@ -1,34 +1,14 @@
-################################################################################
-#      This file is part of OpenELEC - http://www.openelec.tv
-#      Copyright (C) 2009-2012 Stephan Raue (stephan@openelec.tv)
-#      Copyright (C) 2020      351ELEC team (https://github.com/fewtarius/351ELEC)
-#
-#  This Program is free software; you can redistribute it and/or modify
-#  it under the terms of the GNU General Public License as published by
-#  the Free Software Foundation; either version 2, or (at your option)
-#  any later version.
-#
-#  This Program is distributed in the hope that it will be useful,
-#  but WITHOUT ANY WARRANTY; without even the implied warranty of
-#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-#  GNU General Public License for more details.
-#
-#  You should have received a copy of the GNU General Public License
-#  along with OpenELEC.tv; see the file COPYING.  If not, write to
-#  the Free Software Foundation, 51 Franklin Street, Suite 500, Boston, MA 02110, USA.
-#  http://www.gnu.org/copyleft/gpl.html
-################################################################################
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="beetle-supafaust-lr"
-PKG_VERSION="2b93c0d7dff5b8f6c4e60e049d66849923fa8bba"
-PKG_LICENSE="GPLv2"
+PKG_VERSION="642d1d1b6684aa7e306a02a89885f3f5456a5157"
+PKG_SHA256="257b3e3d5c6a1db16b9fe8d3b6fff956732df7d8c8b0a4865ca6d6534fc9145c"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/libretro/supafaust"
-PKG_URL="${PKG_SITE}.git"
-PKG_DEPENDS_TARGET="toolchain core-info"
+PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain retroarch core-info"
 PKG_LONGDESC="Super Nintendo (Super Famicom) emulator"
-GET_HANDLER_SUPPORT="git"
-PKG_TOOLCHAIN="make"
-
 
 makeinstall_target() {
   cp "$(get_build_dir core-info)"/mednafen_supafaust_libretro.info "${PKG_BUILD}"/

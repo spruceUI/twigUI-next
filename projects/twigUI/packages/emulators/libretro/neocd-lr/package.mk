@@ -1,22 +1,16 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Copyright (C) 2019-present Team CoreELEC (https://coreelec.org)
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="neocd-lr"
-PKG_VERSION="9e9ad181bed60f84f9cff02c03617b41e8a31cfe"
-PKG_LICENSE="LGPLv3.0"
+PKG_VERSION="b1e04c738cb48a1dae0574b8877f6a116d270ca1"
+PKG_SHA256="fac1ec580812ce7aa962498450e1b1cc8896a786eeb2f16cfe28807dc13d2418"
+PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/libretro/neocd_libretro"
-PKG_URL="${PKG_SITE}.git"
-PKG_DEPENDS_TARGET="toolchain flac libogg libvorbis"
+PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
+PKG_DEPENDS_TARGET="toolchain retroarch core-info flac libogg libvorbis"
 PKG_LONGDESC="Neo Geo CD emulator for libretro "
-PKG_TOOLCHAIN="make"
-GET_HANDLER_SUPPORT="git"
-
-make_target() {
-  cd ${PKG_BUILD}
-  CFLAGS=${CFLAGS} CXXFLAGS="${CXXFLAGS}" CXX="${CXX}" CC="${CC}" LD="$LD" RANLIB="$RANLIB" AR="${AR}" make
-}
 
 makeinstall_target() {
+  cp "$(get_build_dir core-info)"/neocd_libretro.info "${PKG_BUILD}"/
   ${STRIP} "${PKG_BUILD}"/neocd_libretro.so
-  cp "${PKG_BUILD}"/retroarch/libneocd_libretro.info "${PKG_BUILD}"/neocd_libretro.info
 }

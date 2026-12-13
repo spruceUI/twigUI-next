@@ -1,40 +1,14 @@
-################################################################################
-#      This file is part of OpenELEC - http://www.openelec.tv
-#      Copyright (C) 2009-2012 Stephan Raue (stephan@openelec.tv)
-#
-#  This Program is free software; you can redistribute it and/or modify
-#  it under the terms of the GNU General Public License as published by
-#  the Free Software Foundation; either version 2, or (at your option)
-#  any later version.
-#
-#  This Program is distributed in the hope that it will be useful,
-#  but WITHOUT ANY WARRANTY; without even the implied warranty of
-#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-#  GNU General Public License for more details.
-#
-#  You should have received a copy of the GNU General Public License
-#  along with OpenELEC.tv; see the file COPYING.  If not, write to
-#  the Free Software Foundation, 51 Franklin Street, Suite 500, Boston, MA 02110, USA.
-#  http://www.gnu.org/copyleft/gpl.html
-################################################################################
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="tyrquake-lr"
-PKG_VERSION="8f1e7dcdcdd10f840b7020ac6701ae62b07c41a4"
-PKG_LICENSE="GPLv2"
+PKG_VERSION="67db338ff4d27fdbcead61d4e54938d758ae62cb"
+PKG_SHA256="57d42b71613c092303cf8be817ef3d84c867e3c7ec9d61f06bd890c26d4c15c2"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/libretro/tyrquake"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
-PKG_DEPENDS_TARGET="toolchain core-info"
+PKG_DEPENDS_TARGET="toolchain retroarch core-info"
 PKG_LONGDESC="Libretro port of Tyrquake (Quake 1 engine)"
-PKG_PATCH_DIRS+="${DEVICE}"
-
-PKG_TOOLCHAIN="make"
-
-pre_configure_target() {
-  if [ "${ARCH}" == "arm" ]; then
-    CFLAGS="${CFLAGS} -DARM -marm"
-  fi
-  CFLAGS="${CFLAGS} -std=gnu17"
-}
 
 makeinstall_target() {
   cp "$(get_build_dir core-info)"/tyrquake_libretro.info "${PKG_BUILD}"/

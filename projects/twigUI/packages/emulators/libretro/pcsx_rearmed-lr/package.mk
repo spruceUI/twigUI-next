@@ -1,26 +1,20 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Copyright (C) 2020 Trond Haugland (trondah@gmail.com)
-# Copyright (C) 2023 JELOS (https://github.com/JustEnoughLinuxOS)
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="pcsx_rearmed-lr"
-PKG_VERSION="050981b6eeb715f142854f57c68086f62921f027"
-PKG_LICENSE="GPLv2"
+PKG_VERSION="7b0e8f8fadfbce3d170d195b9d9eecaabfa08c8e"
+PKG_SHA256="4f47bd98bac6cdf62dd4f7a56069b0b0d9999aa6800e636334d1788c5cf38ccf"
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/libretro/pcsx_rearmed"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
-PKG_DEPENDS_TARGET="toolchain core-info"
+PKG_DEPENDS_TARGET="toolchain retroarch core-info"
 PKG_LONGDESC="ARM optimized PCSX fork"
-PKG_TOOLCHAIN="manual"
+PKG_TOOLCHAIN="make"
 
-pre_configure_target() {
+PKG_MAKE_OPTS_TARGET="-f Makefile.libretro -C .. GIT_VERSION=${PKG_VERSION} platform=$(if [ "${TARGET_ARCH}" = "x86_64" ]; then echo unix; else echo ${DEVICE}; fi)"
+
+post_unpack() {
   sed -i 's/\-O[23]/-Ofast/' ${PKG_BUILD}/Makefile
-  export CFLAGS="${CFLAGS} -flto -fipa-pta"
-  export CXXFLAGS="${CXXFLAGS} -flto -fipa-pta"
-  export LDFLAGS="${LDFLAGS} -flto -fipa-pta"
-}
-
-make_target() {
-  cd ${PKG_BUILD}
-  make -f Makefile.libretro GIT_VERSION=${PKG_VERSION} platform=${DEVICE}
 }
 
 makeinstall_target() {

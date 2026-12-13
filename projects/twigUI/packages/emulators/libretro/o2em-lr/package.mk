@@ -1,32 +1,14 @@
-################################################################################
-#      This file is part of OpenELEC - http://www.openelec.tv
-#      Copyright (C) 2009-2012 Stephan Raue (stephan@openelec.tv)
-#
-#  This Program is free software; you can redistribute it and/or modify
-#  it under the terms of the GNU General Public License as published by
-#  the Free Software Foundation; either version 2, or (at your option)
-#  any later version.
-#
-#  This Program is distributed in the hope that it will be useful,
-#  but WITHOUT ANY WARRANTY; without even the implied warranty of
-#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-#  GNU General Public License for more details.
-#
-#  You should have received a copy of the GNU General Public License
-#  along with OpenELEC.tv; see the file COPYING.  If not, write to
-#  the Free Software Foundation, 51 Franklin Street, Suite 500, Boston, MA 02110, USA.
-#  http://www.gnu.org/copyleft/gpl.html
-################################################################################
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="o2em-lr"
-PKG_VERSION="e03d3be88f79fe940b933e53f1515d97313f6c59"
-PKG_LICENSE="Artistic License"
+PKG_VERSION="679d6fec04963f6e70a7ec217e3d0ebb1fe472fc"
+PKG_SHA256="d69453c179d1a4b63d3f937060bb255c3f02db904e7b2d22ae79042bce3997f1"
+PKG_LICENSE="Artistic-2.0"
 PKG_SITE="https://github.com/libretro/libretro-o2em"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
-PKG_DEPENDS_TARGET="toolchain core-info"
+PKG_DEPENDS_TARGET="toolchain retroarch core-info"
 PKG_LONGDESC="Port of O2EM to the libretro API, an Odyssey 2 / VideoPac emulator."
-
-PKG_TOOLCHAIN="make"
 
 makeinstall_target() {
   cp "$(get_build_dir core-info)"/o2em_libretro.info "${PKG_BUILD}"/
