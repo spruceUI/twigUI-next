@@ -17,9 +17,11 @@ mediatek/mt7610u.bin
 
 ath6k/AR6004/hw1.?/bdata.bin
 ath9k_htc/*
-rtl_nic/*
-rtlwifi/*
-rtw88/*
+brcm/*
+rt*/*
 
 #Panthor GPU firmware
 arm/mali*
+
+#Amlogic hwdec firmware
+meson/vdec/g12a*.bin
