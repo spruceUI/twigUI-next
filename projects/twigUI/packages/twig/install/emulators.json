@@ -542,6 +542,13 @@
             ]
         },
         {
+            "package": "theodore-lr",
+            "files": [
+                {"src": "theodore_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "theodore_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "tic80-lr",
             "files": [
                 {"src": "tic80_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
