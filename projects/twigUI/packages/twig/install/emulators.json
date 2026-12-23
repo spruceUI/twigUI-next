@@ -58,6 +58,13 @@
             ]
         },
         {
+            "package": "arq_atr-lr",
+            "files": [
+                {"src": "arq_atr_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "arq_atr_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "atari800-lr",
             "files": [
                 {"src": "atari800_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
