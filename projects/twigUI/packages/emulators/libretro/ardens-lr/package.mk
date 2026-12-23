@@ -6,7 +6,7 @@ PKG_VERSION="2376f7dfa9fb21b96763084b3b72ac6d4840e90c"
 PKG_LICENSE="MIT"
 PKG_SITE="https://github.com/tiberiusbrown/Ardens"
 PKG_URL="${PKG_SITE}.git"
-PKG_DEPENDS_TARGET="toolchain"
+PKG_DEPENDS_TARGET="toolchain retroarch"
 PKG_LONGDESC="A simulator for the Arduboy FX that can be used for profiling and debugging."
 PKG_TOOLCHAIN="cmake"
 

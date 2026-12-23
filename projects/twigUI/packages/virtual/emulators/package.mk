@@ -11,7 +11,7 @@ PKG_TOOLCHAIN="manual"
 PKG_EMUS="retroarch core-info portmaster-compat dsperate-sa flycast-sa flycast2024-sa drastic-trngaje-sa openbor openbor-mod \
           ppsspp-sa yabasanshiro-sa"
 
-LIBRETRO_CORES="a5200-lr ardens-lr armgba-lr armn64-lr armnes-lr armsnes-lr atari800-lr bluemsx-lr cap32-lr chailove-lr \
+LIBRETRO_CORES="a5200-lr ardens-lr arduous-lr armgba-lr armn64-lr armnes-lr armsnes-lr atari800-lr bluemsx-lr cap32-lr chailove-lr \
                 chimerasnes-lr crocods-lr dosbox-pure-lr easyrpg-lr ecwolf-lr fake08-lr fbalpha2012-lr fbneo-lr fceumm-lr \
                 flycast2021-lr fmsx-lr freechaf-lr freeintv-lr fuse-lr gamate-lr gambatte-lr gametank-lr gearcoleco-lr \
                 gearsystem-lr genesis-plus-gx-lr gme-lr gpsp-lr gw-lr handy-lr hatari-lr km-ludicrousn64-2k22-xtreme-amped-lr \
