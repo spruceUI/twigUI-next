@@ -28,13 +28,6 @@
             ]
         },
         {
-            "package": "arq_gba-lr",
-            "files": [
-                {"src": "arq_gba_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
-                {"src": "arq_gba_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
-            ]
-        },
-        {
             "package": "armn64-lr",
             "files": [
                 {"src": "armn64_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
@@ -62,6 +55,20 @@
             "files": [
                 {"src": "arq_atr_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
                 {"src": "arq_atr_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
+            "package": "arq_gba-lr",
+            "files": [
+                {"src": "arq_gba_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "arq_gba_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
+            "package": "arq_gen-lr",
+            "files": [
+                {"src": "arq_gen_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "arq_gen_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
             ]
         },
         {
