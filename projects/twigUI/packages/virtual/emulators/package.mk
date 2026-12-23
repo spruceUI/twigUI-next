@@ -18,7 +18,7 @@ LIBRETRO_CORES="a5200-lr ardens-lr arduous-lr arq_atr-lr arq_clsc-lr arq_gba-lr 
                 gearcoleco-lr gearsystem-lr genesis-plus-gx-lr gme-lr gpsp-lr gw-lr handy-lr hatari-lr \
                 km-ludicrousn64-2k22-xtreme-amped-lr mame2003-plus-lr beetle-lynx-lr beetle-ngp-lr beetle-pce-fast-lr beetle-pcfx-lr \
                 beetle-supafaust-lr beetle-supergrafx-lr beetle-vb-lr beetle-wswan-lr mgba-lr mupen64plus-nx-lr neocd-lr nestopia-lr \
-                np2kai-lr o2em-lr parallel-n64-lr pcsx_rearmed-lrpicodrive-lr pokedaisy-lr pokemini-lr potator-lr prboom-lr \
+                np2kai-lr o2em-lr parallel-n64-lr pcsx_rearmed-lr picodrive-lr pokedaisy-lr pokemini-lr potator-lr prboom-lr \
                 prosystem-lr puae2021-lr px68k-lr quasi88-lr quicknes-lr race-lr snes9x-lr stella2014-lr stella2023-lr \
                 superwhizkid-lr swanstation-lr tgbdual-lr theodore-lr tic80-lr tyrquake-lr uae4arm-lr vecx-lr vice-lr \
                 virtualjaguar-lr yabasanshiro-lr"
