@@ -28,10 +28,10 @@
             ]
         },
         {
-            "package": "armgba-lr",
+            "package": "arq_gba-lr",
             "files": [
-                {"src": "armgba_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
-                {"src": "armgba_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+                {"src": "arq_gba_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "arq_gba_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
             ]
         },
         {
