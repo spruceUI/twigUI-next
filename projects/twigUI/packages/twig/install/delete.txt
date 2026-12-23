@@ -90,7 +90,7 @@ Emu/SCUMMVM/scummvm_mini_plugins.7z
 miyoo*/
 RetroArch/.retroarch/cores/
 RetroArch/.retroarch/cores64/!(mkxp-z*|gloopy*)
-RetroArch/.retroarch/info/!(pokedaisy*|mkxp-z*|gloopy*|gamate*|mednafen_pcfx_*|stella2023*)
+RetroArch/.retroarch/info/!(mkxp-z*|gloopy*|gamate*|mednafen_pcfx_*|stella2023*)
 RetroArch/.retroarch/autoconfig/linuxraw/
 RetroArch/.retroarch/autoconfig/sdl2/
 RetroArch/.retroarch/autoconfig/udev/
@@ -100,9 +100,7 @@ RetroArch/platform/autoconfig/linuxraw/
 RetroArch/platform/autoconfig/sdl2/
 RetroArch/platform/retroarch-[!Pi]*.cfg*
 RetroArch/ra32.*
-RetroArch/ra64.universal
-RetroArch/ra64.h700
-RetroArch/ra64.h700
+RetroArch/ra64.[!pi]*
 Roms/3DS/
 Roms/A30PORTS/
 Saves/flip/home/.[!.]*
