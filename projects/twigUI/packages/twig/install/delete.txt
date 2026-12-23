@@ -20,6 +20,7 @@ App/PixelReader/reader32
 App/PixelReader/reader.gptk
 App/PyUI/dll*/
 App/RetroArch32/
+applyCenter/
 Emu/3DS/
 Emu/A30PORTS/
 Emu/AMIGA/*.so*
@@ -112,6 +113,7 @@ spruce/bin/Syncthing/bin/
 spruce/bin64/*(7zr|busybox|curl|evtest|fb*|gesftpserver|gpiowait|htop|iperf*|joypad|jq|kmsgrab|ffmpeg|netcat)
 spruce/bin64/*(ldd|mkfs.fat|nsupdate|*nano|rsync|scp|sdl2imgshow|setsharedm*|ssh-*|tcpdump|wget|xz|zip*)
 spruce/a30/
+spruce/aisos/
 spruce/brick/
 spruce/brickpro/
 spruce/FIRMWARE_UPDATE/
