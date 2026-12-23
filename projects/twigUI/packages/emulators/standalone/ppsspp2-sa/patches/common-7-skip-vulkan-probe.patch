@@ -1,0 +1,11 @@
+diff --git a/Common/GPU/Vulkan/VulkanLoader.cpp b/Common/GPU/Vulkan/VulkanLoader.cpp
+--- a/Common/GPU/Vulkan/VulkanLoader.cpp
++++ b/Common/GPU/Vulkan/VulkanLoader.cpp
+@@ -494,6 +494,7 @@
+ }
+ 
+ bool VulkanMayBeAvailable() {
++	return false;  // Skip probing on these non-Vulkan builds.
+ #if PPSSPP_PLATFORM(IOS) && !defined(__LIBRETRO__)
+ 	// The app renders with Metal, and has no MoltenVK.
+ 	return false;

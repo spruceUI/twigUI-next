@@ -1,0 +1,46 @@
+diff --git a/SDL/SDLMain.cpp b/SDL/SDLMain.cpp
+--- a/SDL/SDLMain.cpp
++++ b/SDL/SDLMain.cpp
+@@ -106,6 +106,9 @@
+ // How long the cursor stays visible after the mouse stops moving, when auto-hiding it.
+ static constexpr double CURSOR_HIDE_DELAY = 0.5;
+ static double g_lastCursorMoveTime = 0.0;
++
++static volatile sig_atomic_t g_togglePauseMenu = 0;
++static void togglePauseMenuHandler(int) { g_togglePauseMenu = 1; }
+ 
+ static volatile sig_atomic_t g_saveAndQuit = 0;
+ static void saveAndQuitHandler(int) { g_saveAndQuit = 1; }
+@@ -2098,6 +2101,8 @@
+ 	sa.sa_flags = SA_RESTART;
+ 	sigemptyset(&sa.sa_mask);
+ 	sigaction(SIGUSR1, &sa, nullptr);
++	sa.sa_handler = togglePauseMenuHandler;
++	sigaction(SIGUSR2, &sa, nullptr);
+ #endif // HAVE_LIBNX
+ 
+ 	PROFILE_INIT();
+@@ -2616,6 +2621,11 @@
+ 				}
+ 			}
+ 
++			if (g_togglePauseMenu) {
++				g_togglePauseMenu = 0;
++				System_PostUIMessage(UIMessage::REQUEST_GAME_PAUSE);
++			}
++
+ 			UpdateTextFocus(window);
+ 			UpdateSDLCursor();
+ #if !PPSSPP_PLATFORM(MAC)
+@@ -2660,6 +2670,11 @@
+ 				}
+ 			}
+ 
++			if (g_togglePauseMenu) {
++				g_togglePauseMenu = 0;
++				System_PostUIMessage(UIMessage::REQUEST_GAME_PAUSE);
++			}
++
+ 			UpdateTextFocus(window);
+ 			UpdateSDLCursor();
+ #if !PPSSPP_PLATFORM(MAC)

@@ -1,0 +1,12 @@
+diff --git a/SDL/SDLJoystick.cpp b/SDL/SDLJoystick.cpp
+--- a/SDL/SDLJoystick.cpp
++++ b/SDL/SDLJoystick.cpp
+@@ -143,7 +143,7 @@
+ 	case SDL_GAMEPAD_BUTTON_BACK:
+ 		return NKCODE_BUTTON_9; // select button
+ 	case SDL_GAMEPAD_BUTTON_GUIDE:
+-		return NKCODE_BACK; // pause menu
++		return NKCODE_UNKNOWN; // Home button handled by spruceOS
+ 	case SDL_GAMEPAD_BUTTON_LEFT_STICK:
+ 		return NKCODE_BUTTON_THUMBL;
+ 	case SDL_GAMEPAD_BUTTON_RIGHT_STICK:

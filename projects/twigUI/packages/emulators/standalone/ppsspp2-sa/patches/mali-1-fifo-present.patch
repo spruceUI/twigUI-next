@@ -1,0 +1,14 @@
+diff --git a/SDL/SDLGLGraphicsContext.cpp b/SDL/SDLGLGraphicsContext.cpp
+index f841ac2..568690f 100644
+--- a/SDL/SDLGLGraphicsContext.cpp
++++ b/SDL/SDLGLGraphicsContext.cpp
+@@ -493,7 +493,8 @@ bool SDLGLGraphicsContext::InitSurface(WindowSystem winsys, void *data1, void *d
+ 
+ 	// Finally we can do the regular initialization.
+ 	CheckGLExtensions();
+-	draw_ = Draw::T3DCreateGLContext(true);
++	// Fast-forward by skipping flips rather than relying on swap interval 0.
++	draw_ = Draw::T3DCreateGLContext(false);
+ 	renderManager_ = (GLRenderManager *)draw_->GetNativeObject(Draw::NativeObject::RENDER_MANAGER);
+ 	renderManager_->SetInflightFrames(g_Config.iInflightFrames);
+ 	SetGPUBackend(GPUBackend::OPENGL);

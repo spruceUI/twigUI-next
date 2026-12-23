@@ -682,6 +682,13 @@
         {
             "package": "ppsspp-sa",
             "files": [
+                {"src": "PPSSPPSDL_Pixel2", "dest": "/Emu/PSP/1.20.3/"},
+                {"src": "assets/", "dest": "/Emu/PSP/1.20.3/assets/"}
+            ]
+        },
+        {
+            "package": "ppsspp2-sa",
+            "files": [
                 {"src": "PPSSPPSDL_Pixel2", "dest": "/Emu/PSP/"},
                 {"src": "cheat.db", "dest": "/Emu/PSP/default_configs/Cheats/"},
                 {"src": "assets/", "dest": "/Emu/PSP/assets/"}

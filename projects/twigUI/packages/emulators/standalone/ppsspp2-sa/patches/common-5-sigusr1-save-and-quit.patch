@@ -1,0 +1,68 @@
+diff --git a/SDL/SDLMain.cpp b/SDL/SDLMain.cpp
+--- a/SDL/SDLMain.cpp
++++ b/SDL/SDLMain.cpp
+@@ -70,6 +70,8 @@
+ #include "Common/Thread/ThreadUtil.h"
+ #include "Common/StringUtils.h"
+ #include "Core/HW/Camera.h"
++#include "Core/SaveState.h"
++#include "Core/ELF/ParamSFO.h"
+ #include "Core/System.h"
+ #include "Core/Core.h"
+ #include "Core/Config.h"
+@@ -104,6 +106,9 @@
+ // How long the cursor stays visible after the mouse stops moving, when auto-hiding it.
+ static constexpr double CURSOR_HIDE_DELAY = 0.5;
+ static double g_lastCursorMoveTime = 0.0;
++
++static volatile sig_atomic_t g_saveAndQuit = 0;
++static void saveAndQuitHandler(int) { g_saveAndQuit = 1; }
+ 
+ static bool g_QuitRequested = false;
+ static bool g_RestartRequested = false;
+@@ -2088,6 +2093,11 @@
+ 	if (signal(SIGPIPE, SIG_IGN) == SIG_ERR) {
+ 		perror("Unable to ignore SIGPIPE");
+ 	}
++	struct sigaction sa = {};
++	sa.sa_handler = saveAndQuitHandler;
++	sa.sa_flags = SA_RESTART;
++	sigemptyset(&sa.sa_mask);
++	sigaction(SIGUSR1, &sa, nullptr);
+ #endif // HAVE_LIBNX
+ 
+ 	PROFILE_INIT();
+@@ -2596,6 +2606,16 @@
+ 			if (g_QuitRequested || g_RestartRequested)
+ 				break;
+ 
++			if (g_saveAndQuit) {
++				g_saveAndQuit = 0;
++				if (PSP_IsInited() && (GetUIState() == UISTATE_INGAME || GetUIState() == UISTATE_PAUSEMENU)) {
++					SaveState::SaveSlot(SaveState::GetGamePrefix(g_paramSFO), g_Config.iCurrentStateSlot,
++						[](auto, auto, auto) { g_QuitRequested = true; });
++				} else {
++					g_QuitRequested = true;
++				}
++			}
++
+ 			UpdateTextFocus(window);
+ 			UpdateSDLCursor();
+ #if !PPSSPP_PLATFORM(MAC)
+@@ -2630,6 +2650,16 @@
+ 			if (g_QuitRequested || g_RestartRequested)
+ 				break;
+ 
++			if (g_saveAndQuit) {
++				g_saveAndQuit = 0;
++				if (PSP_IsInited() && (GetUIState() == UISTATE_INGAME || GetUIState() == UISTATE_PAUSEMENU)) {
++					SaveState::SaveSlot(SaveState::GetGamePrefix(g_paramSFO), g_Config.iCurrentStateSlot,
++						[](auto, auto, auto) { g_QuitRequested = true; });
++				} else {
++					g_QuitRequested = true;
++				}
++			}
++
+ 			UpdateTextFocus(window);
+ 			UpdateSDLCursor();
+ #if !PPSSPP_PLATFORM(MAC)

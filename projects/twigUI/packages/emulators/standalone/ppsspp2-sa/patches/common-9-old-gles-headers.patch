@@ -1,0 +1,17 @@
+diff --git a/Common/GPU/OpenGL/GLFeatures.cpp b/Common/GPU/OpenGL/GLFeatures.cpp
+--- a/Common/GPU/OpenGL/GLFeatures.cpp
++++ b/Common/GPU/OpenGL/GLFeatures.cpp
+@@ -35,6 +35,13 @@ void ResolveSwitchGLSymbols(GLSwitchProc (*getProcAddress)(const char *name)) {
+ #if !defined(GL_MAX_CULL_DISTANCES_EXT) && defined(GL_MAX_CULL_DISTANCES)
+ #define GL_MAX_CULL_DISTANCES_EXT GL_MAX_CULL_DISTANCES
+ #endif
++// GLES headers older than EXT_clip_cull_distance.
++#ifndef GL_MAX_CLIP_DISTANCES_EXT
++#define GL_MAX_CLIP_DISTANCES_EXT 0x0D32
++#endif
++#ifndef GL_MAX_CULL_DISTANCES_EXT
++#define GL_MAX_CULL_DISTANCES_EXT 0x82F9
++#endif
+ 
+ #include "Common/Log.h"
+ 

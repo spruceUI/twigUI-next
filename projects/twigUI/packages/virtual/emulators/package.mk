@@ -9,7 +9,7 @@ PKG_LONGDESC="Emulation metapackage."
 PKG_TOOLCHAIN="manual"
 
 PKG_EMUS="retroarch core-info portmaster-compat dsperate-sa flycast-sa flycast2024-sa drastic-trngaje-sa openbor openbor-mod \
-          ppsspp-sa yabasanshiro-sa"
+          ppsspp-sa ppsspp2-sa yabasanshiro-sa"
 
 LIBRETRO_CORES="a5200-lr ardens-lr arduous-lr arq_atr-lr arq_clsc-lr arq_gba-lr arq_gen-lr arq_jag-lr arq_mos-lr arq_n64-lr \
                 arq_nds-lr arq_neo-lr arq_nes-lr arq_pckt-lr arq_psx-lr arq_psx-lr arq_sat-lr arq_snes-lr atari800-lr bluemsx-lr \

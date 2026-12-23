@@ -1,0 +1,31 @@
+diff --git a/SDL/SDLMain.cpp b/SDL/SDLMain.cpp
+--- a/SDL/SDLMain.cpp
++++ b/SDL/SDLMain.cpp
+@@ -2051,26 +2051,7 @@
+ }
+ 
+ void UpdateSDLCursor() {
+-#if !defined(MOBILE_DEVICE)
+-	lastUIState = GetUIState();
+-
+-	// In fullscreen while in-game, the cursor auto-hides once the mouse has been still for a
+-	// moment, and comes back as soon as it's moved again. Same idea as the Windows version.
+-	// While a button is held the user is interacting, so keep it visible.
+-	const bool buttonDown = (SDL_GetMouseState(nullptr, nullptr) & SDL_BUTTON_LMASK) != 0;
+-	const bool autoHide = g_Config.bFullScreen && lastUIState == UISTATE_INGAME && !buttonDown;
+-	const bool visible = !autoHide || time_now_d() - g_lastCursorMoveTime < CURSOR_HIDE_DELAY;
+-
+-	static bool cursorVisible = true;
+-	if (visible != cursorVisible) {
+-		cursorVisible = visible;
+-		if (visible) {
+-			SDL_ShowCursor();
+-		} else {
+-			SDL_HideCursor();
+-		}
+-	}
+-#endif
++	SDL_HideCursor();
+ }
+ 
+ #ifdef _WIN32
