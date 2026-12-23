@@ -12,8 +12,8 @@ PKG_EMUS="retroarch core-info portmaster-compat dsperate-sa flycast-sa flycast20
           ppsspp-sa yabasanshiro-sa"
 
 LIBRETRO_CORES="a5200-lr ardens-lr arduous-lr arq_atr-lr arq_clsc-lr arq_gba-lr arq_gen-lr arq_jag-lr arq_mos-lr arq_n64-lr \
-                arq_nds-lr arq_nes-lr arq_pckt-lr arq_psx-lr arq_psx-lr arq_sat-lr arq_snes-lr atari800-lr bluemsx-lr cap32-lr \
-                chailove-lr chimerasnes-lr crocods-lr dosbox-pure-lr easyrpg-lr ecwolf-lr fake08-lr fbalpha2012-lr fbneo-lr \
+                arq_nds-lr arq_neo-lr arq_nes-lr arq_pckt-lr arq_psx-lr arq_psx-lr arq_sat-lr arq_snes-lr atari800-lr bluemsx-lr \
+                cap32-lr chailove-lr chimerasnes-lr crocods-lr dosbox-pure-lr easyrpg-lr ecwolf-lr fake08-lr fbalpha2012-lr fbneo-lr \
                 fceumm-lr flycast2021-lr fmsx-lr freechaf-lr freeintv-lr frodo-lr fuse-lr gamate-lr gambatte-lr gametank-lr \
                 gearcoleco-lr gearsystem-lr genesis-plus-gx-lr gme-lr gpsp-lr gw-lr handy-lr hatari-lr \
                 km-ludicrousn64-2k22-xtreme-amped-lr mame2003-plus-lr beetle-lynx-lr beetle-ngp-lr beetle-pce-fast-lr beetle-pcfx-lr \

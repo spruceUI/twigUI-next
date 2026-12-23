@@ -84,6 +84,13 @@
             ]
         },
         {
+            "package": "arq_neo-lr",
+            "files": [
+                {"src": "arq_neo_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "arq_neo_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "arq_nes-lr",
             "files": [
                 {"src": "arq_nes_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
