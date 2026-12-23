@@ -70,6 +70,8 @@ Emu/PS/pcsx_*
 Emu/PS/plugins/
 Emu/PS/skin/
 Emu/PS/xx-pad/
+Emu/PSP/1.20.3/PPSSPPSDL_[!Pi]*
+Emu/PSP/1.20.3/assets/
 Emu/PSP/assets/
 Emu/PSP/default_configs/SYSTEM/controls-[!Pi]*.ini
 Emu/PSP/default_configs/SYSTEM/ppsspp-[!Pi]*.ini
@@ -89,8 +91,8 @@ Emu/SCUMMVM/scummvm_mini.7z
 Emu/SCUMMVM/scummvm_mini_plugins.7z
 miyoo*/
 RetroArch/.retroarch/cores/
-RetroArch/.retroarch/cores64/!(mkxp-z*|gloopy*)
-RetroArch/.retroarch/info/!(mkxp-z*|gloopy*|gamate*|mednafen_pcfx_*|stella2023*)
+RetroArch/.retroarch/cores64/!(librexroar*|mkxp-z*|gloopy*)
+RetroArch/.retroarch/info/!(librexroar*|mkxp-z*|gloopy*|gamate*|mednafen_pcfx_*|stella2023*)
 RetroArch/.retroarch/autoconfig/linuxraw/
 RetroArch/.retroarch/autoconfig/sdl2/
 RetroArch/.retroarch/autoconfig/udev/
