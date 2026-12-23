@@ -72,6 +72,13 @@
             ]
         },
         {
+            "package": "arq_psx-lr",
+            "files": [
+                {"src": "arq_psx_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "arq_psx_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "atari800-lr",
             "files": [
                 {"src": "atari800_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
