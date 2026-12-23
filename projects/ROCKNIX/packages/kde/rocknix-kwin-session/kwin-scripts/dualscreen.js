@@ -6,7 +6,9 @@ function place(window) {
     if (!window.normalWindow || !window.fullScreen) {
         return;
     }
-    const name = (window.resourceClass === "lowerdeck" || secondary.test(window.caption)) ? secondName : mainName;
+    const bottom = ["lowerdeck", "cornerstone", "rocknix-bottom-player", "rocknix-bottom-app"];
+    const titled = window.resourceClass !== "gamescope" && secondary.test(window.caption);
+    const name = (bottom.includes(window.resourceClass) || titled) ? secondName : mainName;
     const output = workspace.screens.find(screen => screen.name === name);
     if (output && window.output !== output) {
         workspace.sendClientToScreen(window, output);
@@ -18,4 +20,26 @@ workspace.windowAdded.connect(window => {
     place(window);
     window.captionChanged.connect(() => place(window));
     window.fullScreenChanged.connect(() => place(window));
+});
+
+const recent = [];
+
+function forget(window) {
+    const index = recent.indexOf(window);
+    if (index >= 0) {
+        recent.splice(index, 1);
+    }
+}
+
+workspace.windowActivated.connect(window => {
+    if (window) {
+        forget(window);
+        recent.push(window);
+    }
+});
+workspace.windowRemoved.connect(window => {
+    forget(window);
+    if (!workspace.activeWindow && recent.length) {
+        workspace.activeWindow = recent[recent.length - 1];
+    }
 });
