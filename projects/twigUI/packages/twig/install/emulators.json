@@ -28,15 +28,6 @@
             ]
         },
         {
-            "package": "armnes-lr",
-            "files": [
-                {"src": "armnes_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
-                {"src": "armnes_arcade_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
-                {"src": "armnes_libretro.info", "dest": "/RetroArch/.retroarch/info/"},
-                {"src": "armnes_arcade_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
-            ]
-        },
-        {
             "package": "armsnes-lr",
             "files": [
                 {"src": "armsnes_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
@@ -69,6 +60,15 @@
             "files": [
                 {"src": "arq_n64_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
                 {"src": "arq_n64_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
+            "package": "arq_nes-lr",
+            "files": [
+                {"src": "arq_nes_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "arq_nes_arcade_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "arq_nes_libretro.info", "dest": "/RetroArch/.retroarch/info/"},
+                {"src": "arq_nes_arcade_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
             ]
         },
         {
