@@ -49,6 +49,13 @@
             ]
         },
         {
+            "package": "arq_mos-lr",
+            "files": [
+                {"src": "arq_mos_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "arq_mos_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "arq_n64-lr",
             "files": [
                 {"src": "arq_n64_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
