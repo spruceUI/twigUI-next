@@ -184,6 +184,13 @@
             ]
         },
         {
+            "package": "frodo-lr",
+            "files": [
+                {"src": "frodo_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},
+                {"src": "frodo_libretro.info", "dest": "/RetroArch/.retroarch/info/"}
+            ]
+        },
+        {
             "package": "fuse-lr",
             "files": [
                 {"src": "fuse_libretro.so", "dest": "/RetroArch/.retroarch/cores64/"},

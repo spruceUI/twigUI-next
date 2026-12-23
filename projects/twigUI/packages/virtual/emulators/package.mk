@@ -13,7 +13,7 @@ PKG_EMUS="retroarch core-info portmaster-compat dsperate-sa flycast-sa flycast20
 
 LIBRETRO_CORES="a5200-lr ardens-lr arduous-lr armgba-lr armn64-lr armnes-lr armsnes-lr arq_atr-lr atari800-lr bluemsx-lr cap32-lr chailove-lr \
                 chimerasnes-lr crocods-lr dosbox-pure-lr easyrpg-lr ecwolf-lr fake08-lr fbalpha2012-lr fbneo-lr fceumm-lr \
-                flycast2021-lr fmsx-lr freechaf-lr freeintv-lr fuse-lr gamate-lr gambatte-lr gametank-lr gearcoleco-lr \
+                flycast2021-lr fmsx-lr freechaf-lr freeintv-lr frodo-lr fuse-lr gamate-lr gambatte-lr gametank-lr gearcoleco-lr \
                 gearsystem-lr genesis-plus-gx-lr gme-lr gpsp-lr gw-lr handy-lr hatari-lr km-ludicrousn64-2k22-xtreme-amped-lr \
                 mame2003-plus-lr beetle-lynx-lr beetle-ngp-lr beetle-pce-fast-lr beetle-pcfx-lr beetle-supafaust-lr \
                 beetle-supergrafx-lr beetle-vb-lr beetle-wswan-lr mgba-lr mupen64plus-nx-lr neocd-lr nestopia-lr np2kai-lr o2em-lr \
