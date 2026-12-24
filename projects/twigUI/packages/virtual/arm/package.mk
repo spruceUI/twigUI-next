@@ -39,10 +39,7 @@ if [ "${PIPEWIRE_SUPPORT}" = "yes" ]; then
   PKG_DEPENDS_TARGET+=" pipewire"
 fi
 
-### Emulators and Cores
-if [ "${EMULATION_DEVICE}" = "yes" ]; then
-  EMUS_32BIT=$(ENABLE_32BIT=true bash -c ". ${ROOT}/projects/ROCKNIX/packages/virtual/emulators/package.mk; echo \$EMUS_32BIT")
-  PKG_DEPENDS_TARGET+=" retroarch ${EMUS_32BIT}"
-fi
+### Extra Portmaster libs
+PM_EXTRA_PKG="bzip2 libzip"
 
-PKG_DEPENDS_TARGET+=" ${ADDITIONAL_PACKAGES_32BIT}"
+PKG_DEPENDS_TARGET+=" ${ADDITIONAL_PACKAGES_32BIT} ${PM_EXTRA_PKG}"
