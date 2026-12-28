@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_atr-lr"
-PKG_VERSION="1b01aa0dd55faee9f59c7dba76593bda3f42fff8"
+PKG_VERSION="bf944c764a36e4d9261ef7a36be070f6dc6d1c21"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqATR"
 PKG_URL="${PKG_SITE}.git"

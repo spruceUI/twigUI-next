@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_pckt-lr"
-PKG_VERSION="158186214cda7d2aa357a0e98d368d95c4dd8465"
+PKG_VERSION="e425d168e73b7d69036132ccc613912fecf69fdc"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqPCKT"
 PKG_URL="${PKG_SITE}.git"

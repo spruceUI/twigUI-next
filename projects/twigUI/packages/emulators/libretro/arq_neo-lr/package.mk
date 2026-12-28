@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_neo-lr"
-PKG_VERSION="50c15feb0757f57ca7c982d903d75b256981a8bb"
+PKG_VERSION="aa10577977202999a3afa8ca234e00e352f526e3"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqNEO"
 PKG_URL="${PKG_SITE}.git"

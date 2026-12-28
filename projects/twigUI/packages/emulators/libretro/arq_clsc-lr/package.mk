@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_clsc-lr"
-PKG_VERSION="4f25400ee538b1af2cd6de32e7bb6220325176cf"
+PKG_VERSION="dd6e285641c9d17bbe31fc198826384a56cdb6a0"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqCLSC"
 PKG_URL="${PKG_SITE}.git"

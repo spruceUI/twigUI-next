@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_gba-lr"
-PKG_VERSION="17e84e839598033c006921d174bb0e72e33852bc"
+PKG_VERSION="06ce1ec11cfb9dccd05b7ca287f622b181f3310a"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqGBA"
 PKG_URL="${PKG_SITE}.git"

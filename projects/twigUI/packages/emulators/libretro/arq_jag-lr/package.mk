@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_jag-lr"
-PKG_VERSION="71788118596bda796083684e33436e40de4a557a"
+PKG_VERSION="f8c4f999d2325d117eec4f63efb43d8c6ae5264a"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqJAG"
 PKG_URL="${PKG_SITE}.git"

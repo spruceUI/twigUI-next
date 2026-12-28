@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_psx-lr"
-PKG_VERSION="f431c698b83f8e2fc2996fdaaf2f63d1bd9f4ce0"
+PKG_VERSION="907a04ee1cee020b5ead338ed73c1b77565e95ab"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqPSX"
 PKG_URL="${PKG_SITE}.git"

@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_nds-lr"
-PKG_VERSION="c0a4124f94ce91c7a454859994b929aad7c073fe"
+PKG_VERSION="798760bf7a04bb5d6a12122b7d915d69ba4ca009"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqNDS"
 PKG_URL="${PKG_SITE}.git"

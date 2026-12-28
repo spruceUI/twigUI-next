@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_n64-lr"
-PKG_VERSION="88239f407d94553fd067ec7e863e2712631d5125"
+PKG_VERSION="8d228efbd46292f1b14b98a5aa070c444efa990d"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqN64"
 PKG_URL="${PKG_SITE}.git"

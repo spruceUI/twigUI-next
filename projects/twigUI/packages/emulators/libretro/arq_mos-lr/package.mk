@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="arq_mos-lr"
-PKG_VERSION="a4fabf3788fbb33545d6b1a41652c7704be6f122"
+PKG_VERSION="f1e7d625545dcf1b924be6974548239df4527ecc"
 PKG_LICENSE="GPLv2"
 PKG_SITE="https://github.com/Arqulation/arqMOS"
 PKG_URL="${PKG_SITE}.git"
