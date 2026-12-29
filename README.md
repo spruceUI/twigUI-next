@@ -96,7 +96,7 @@ First build can take several hours and 120GB+ storage, subsequent builds will be
 
 - [The spruceOS team](https://github.com/spruceUI/spruceOS?tab=readme-ov-file#active-team-members)
 - [ROCKNIX](https://github.com/ROCKNIX/distribution), this project is a ROCKNIX fork and wouldn't exist without it.
-- [AURKNIX](https://github.com/AveyondFly/distribution_rocknix) for BSP patches, kernel config and some other device specific packages.
-- [christianhaitian](https://github.com/christianhaitian) for some emulator [build scripts](https://github.com/christianhaitian/rk3326_core_builds).
-- [jokubasver](https://github.com/jokubasver) For PPSSPP and Flycast standalone [performance patches](https://github.com/lcdyk0517/3326_cores_builds)
-- [RetroGFX](https://github.com/RetroGFX) for guidance setting up the build scripts and some patches from [UnofficialOS](https://github.com/RetroGFX/UnofficialOS).
+- [AURKNIX](https://github.com/AveyondFly/distribution_rocknix), for BSP patches, kernel config and some other device specific packages.
+- [christianhaitian](https://github.com/christianhaitian), for some emulator [build scripts](https://github.com/christianhaitian/rk3326_core_builds).
+- [jokubasver](https://github.com/jokubasver), for PPSSPP and Flycast standalone [performance patches](https://github.com/lcdyk0517/3326_cores_builds)
+- [RetroGFX](https://github.com/RetroGFX), for guidance setting up the build scripts and some patches from [UnofficialOS](https://github.com/RetroGFX/UnofficialOS).
