@@ -34,6 +34,9 @@ post_unpack() {
 
 pre_configure_target() {
   export CXXFLAGS="${CXXFLAGS} -Wno-error=array-bounds"
+
+  git clone -q https://github.com/stenzek/soundtouch.git "${PKG_BUILD}/core/deps/soundtouch"
+  git -C "${PKG_BUILD}/core/deps/soundtouch" checkout -q b281fda49645c158c2085e1f2e0c3b82c84379ac
 }
 
 makeinstall_target() {
