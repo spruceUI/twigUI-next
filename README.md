@@ -5,13 +5,11 @@ In addition to all spruceOS features, there's a handful of changes for this devi
 
 - Shortcuts hotkey is the menu button instead of select (can be changed in the settings)
 - MPV as a video player option (with hardware acceleration for H264/HEVC videos)
-- Extra flycast versions
 - D-pad to analog toggle in PPSSPP and ScummVM (L2 + R2)
 - Mouse mode toggle in PICO-8 (L2 + R2)
   - L: left click
   - R: right click
 - Option to turn off the screen while charging (enabled by default)
-- zRam enabled by default
 - Shutdown from sleep disabled by default (still can enable it)
 
 #### USB Wifi
